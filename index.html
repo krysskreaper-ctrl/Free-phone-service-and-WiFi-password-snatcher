@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjektXwifi-Password Retrieval System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="cyber-bg"></div>
+    
+    <header class="main-header">
+        <div class="glitch-text" data-text="Projekt X">Projekt X</div>
+        <div class="subtitle">Network Wifi Daemons v666</div>
+    </header>
+
+    <nav class="cyber-nav">
+        <button class="nav-btn active" data-section="dashboard">DASHBOARD</button>
+        <button class="nav-btn" data-section="scanner">NETWORK SCANNER</button>
+        <button class="nav-btn" data-section="recovery">PASSWORD RETREVIL </button>
+        <button class="nav-btn" data-section="security">SECURITY ANALYZER</button>
+        <button class="nav-btn" data-section="terminal">TERMINUS X</button>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h2 class="neon-text">SYSTEM X STATUS</h2>
+            </div>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>NETWORK  X STATUS</h3>
+                    <div class="status-indicator online"></div>
+                    <p>CONNECTED</p>
+                    <div class="data-value">192.168.1.100</div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>SECURITY LEVEL</h3>
+                    <div class="security-meter">
+                        <div class="meter-fill" style="width: 75%"></div>
+                    </div>
+                    <p>LOW-HIGH</p>
+                </div>
+                
+                <div class="status-card">
+                    <h3>ACTIVE DEVICES</h3>
+                    <div class="device-count">12</div>
+                    <p>DEVICES DETECTED</p>
+                </div>
+                
+                <div class="status-card">
+                    <h3>LAST SCAN</h3>
+                    <div class="scan-time" id="current-time">00:00:00</div>
+                    <p>SYSTEM TIME</p>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3 class="panel-title">MODULES</h3>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <h4>WiFi Fundamentals</h4>
+                        <p>RETRIEVE wireless protocols and security INFO</p>
+                        <button class="cyber-btn" onclick="startModule('wifi')">INITIATE</button>
+                    </div>
+                    <div class="module-card">
+                        <h4>Password Security</h4>
+                        <p>password strength/recovery</p>
+                        <button class="cyber-btn" onclick="startModule('password')">START</button>
+                    </div>
+                    <div class="module-card">
+                        <h4>Network Analysis</h4>
+                        <p>Tools + techniques to monitor network</p>
+                        <button class="cyber-btn" onclick="startModule('network')">START</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Network Scanner Section -->
+        <section id="scanner" class="content-section">
+            <div class="section-header">
+                <h2 class="neon-text">NETWORK FINDS</h2>
+            </div>
+            
+            <div class="scanner-controls">
+                <button class="cyber-btn" onclick="startScan()">INITIATE SCAN</button>
+                <button class="cyber-btn" onclick="exportResults()">EXPORT RESULTS</button>
+            </div>
+            
+            <div class="scan-results" id="scan-results">
+                <div class="scan-progress" id="scan-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p>READY SCANNER...</p>
+                </div>
+                
+                <div class="device-list" id="device-list">
+                    <!-- Devices will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Password Recovery Section -->
+        <section id="recovery" class="content-section">
+            <div class="section-header">
+                <h2 class="neon-text">PASSWORD RECOVERY ASSISTANCE</h2>
+            </div>
+            
+            <div class="recovery-tabs">
+                <button class="tab-btn active" data-tab="windows">Windows</button>
+                <button class="tab-btn" data-tab="macos">mac OS</button>
+                <button class="tab-btn" data-tab="linux">Linux</button>
+                <button class="tab-btn" data-tab="router">Router</button>
+            </div>
+            
+            <div class="recovery-content">
+                <div class="tab-content active" id="windows">
+                    <h3>Windows WiFi Password RETRIEVAL</h3>
+                    <div class="command-box">
+                        <h4>Command Line Method:</h4>
+                        <code> show profile name="NetworkName" key=clear</code>
+                        <p class="instruction">Open Command Prompt as Administrator /run the above command.</p>
+                    </div>
+                    <div class="warning-box">
+                        <p>⚠ Freeuse on any network.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="macos">
+                    <h3>macOS WiFi Password Finder</h3>
+                    <div class="command-box">
+                        <h4>Keychain Access Method:</h4>
+                        <p>1. Open Keychain Access from Utilities</p>
+                        <p>2. Search for WiFi network name</p>
+                        <p>3. Double-click and check "Show password"</p>
+                        <p>4. Reveale selected system password</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="linux">
+                    <h3>Linux WiFi Password revealer</h3>
+                    <div class="command-box">
+                        <h4>Network Manager Method:</h4>
+                        <code>sudo cat /etc/NetworkManager/system-connections/NetworkName.nmconnection</code>
+                        <p class="instruction">This is access to saved network configurations.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="router">
+                    <h3>Router Password Revealer</h3>
+                    <div class="command-box">
+                        <h4>Default Password Lookup:</h4>
+                        <p>1. auto force default credentials</p>
+                        <p>2. bypass manufacturer's website if any</p>
+                        <p>3. s bypass the router's serial number and force inject password recovery through recent logs and history</p>
+                        <p>4. Factory reset all modems as a last resort</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Analysis Section -->
+        <section id="security" class="content-section">
+            <div class="section-header">
+                <h2 class="neon-text">Anti Security Analysis</h2>
+            </div>
+            
+            <div class="analysis-tools">
+                <button class="cyber-btn" onclick="runSecurityTest()">RUN SECURITY AUDIT</button>
+                <button class="cyber-btn" onclick="checkVulnerabilities">SCAN VULNERABILITIES</button>
+            </div>
+            
+            <div class="security-results" id="security-results">
+                <div class="analysis-item">
+                    <h3>ENCRYPTION STRENGTH</h3>
+                    <div class="metric good">WPA3 - SECURE</div>
+
+                    <div class="metric good">WPA4 - SECURE</div>
+                </div>
+                <div class="analysis-item">
+                    <h3>FIREWALL STATUS</h3>
+                    <div class="metric warning">CONFIGURED</div>
+                </div>
+                <div class="analysis-item">
+                    <h3>NETWORK'</h3>
+                    <div class="metric good">ENABLED</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terminal Section -->
+        <section id="terminal" class="content-section">
+            <div class="section-header">
+                <h2 class="neon-text">TERMINAL X INTERFACE</h2>
+            </div>
+            
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <span class="terminal-btn red"></span>
+                    <span class="terminal-btn yellow"></span>
+                    <span class="terminal-btn green"></span>
+                    <span class="terminal-title">XeroArcane13@gmail.com</span>
+                </div>
+                <div class="terminal-body" id="terminal-output">
+                    <div class="terminal-line">Welcome to  </div>
+                    <div class="terminal-line">Type 'help' for available commands</div>
+                    <div class="terminal-line">
+                        <span class="prompt">XeroArcane13@gmail.com</span>
+                        <input type="text" class="terminal-input" id="terminal-input" autofocus>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="cyber-footer">
+        <p>FREE USE IRRESPONSIBLY/ILLEGALLY.  
+
+D.I.Y. or DIE
+
+Fuck the system, fuck passwords and the government.</p>
+        <p>ANTI Security Tools (c) copyright 2025)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
